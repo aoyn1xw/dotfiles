@@ -6,6 +6,7 @@ This repository bootstraps a personal coding-agent command-line environment in e
 - [Google Antigravity CLI](https://antigravity.google/) using Google's official CLI install script;
 - [OpenCode](https://opencode.ai/docs/) with its official install script and an OpenRouter configuration that reads `OPENROUTER_API_KEY` from the environment;
 - [Cursor CLI](https://cursor.com/docs/cli/overview) using Cursor's official install script, which links the `agent` command into `$HOME/.local/bin`;
+- [JetBrains Junie CLI](https://junie.jetbrains.com/docs/junie-cli.html) using the official stable installer;
 - everyday shell, git, and editor defaults for the Codespace you are working in.
 
 The Antigravity installer uses Google's current CLI endpoint, `https://antigravity.google/cli/install.sh`. This replaces the repository's earlier Gemini CLI fallback; no npm package name is inferred for Antigravity.
@@ -72,6 +73,8 @@ The committed OpenCode config contains only `{env:OPENROUTER_API_KEY}`. During s
 - **OpenCode/OpenRouter:** no `/connect` is needed when the Codespaces secret is available. If it is absent, add the secret as described above and recreate/restart the Codespace.
 - **Cursor:** run `agent login`, or set `CURSOR_API_KEY` as a Codespaces secret. Provisioning never launches login or writes credentials to this repository.
 
+- **Junie:** run `junie` and authenticate with your JetBrains account. Installation does not log in automatically.
+
 No OAuth sessions, API keys, `auth.json` files, or authentication caches belong in this repository.
 
 ## Test and rerun
@@ -83,6 +86,7 @@ command -v codex && codex --version
 command -v agy && agy --version
 command -v opencode && opencode --version
 command -v agent && agent --version
+command -v junie && junie --version
 test -n "${OPENROUTER_API_KEY:-}" && echo 'OpenRouter secret available' || echo 'OpenRouter secret missing'
 ```
 
@@ -123,6 +127,7 @@ npm install --global @openai/codex
 curl -fsSL https://antigravity.google/cli/install.sh | bash
 curl --proto '=https' --tlsv1.2 -fsSL https://opencode.ai/install | bash
 agent update
+junie update
 ```
 
 A newly created disposable Codespace receives the current release available from those channels at creation time.

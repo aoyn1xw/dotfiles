@@ -72,6 +72,7 @@ make_healthy_environment() {
   make_mock_command "$mock_bin" agy 'agy 1.0.0'
   make_mock_command "$mock_bin" opencode '1.0.0'
   make_mock_command "$mock_bin" agent 'agent 1.0.0'
+  make_mock_command "$mock_bin" junie 'junie 1.0.0'
   make_mock_command "$mock_bin" npm '10.0.0'
   make_mock_command "$mock_bin" gh 'gh 2.0.0'
   make_mock_command "$mock_bin" curl 'curl must not be invoked' 97
@@ -129,6 +130,8 @@ test_installer_is_idempotent_and_secret_safe() {
   assert_contains "$output" 'Antigravity: installed'
   assert_contains "$output" '[cursor] Already installed: agent 1.0.0'
   assert_contains "$output" 'Cursor:      installed'
+  assert_contains "$output" '[junie] Already installed: junie 1.0.0'
+  assert_contains "$output" 'Junie:       installed'
   assert_contains "$output" 'OpenRouter:  secret available'
   assert_not_contains "$output" "$secret"
   if [[ -L "$destination" ]]; then

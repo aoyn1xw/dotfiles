@@ -150,6 +150,7 @@ check_cli 'Codex' codex
 check_cli 'Antigravity' agy
 check_cli 'OpenCode' opencode
 check_cli 'Cursor' agent
+check_cli 'Junie' junie
 check_opencode_config
 check_managed_block '.bashrc' "${HOME}/.bashrc"
 check_shell_exports
