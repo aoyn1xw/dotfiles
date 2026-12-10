@@ -24,6 +24,28 @@ install_config() {
   fi
 }
 
+
+install_junie() {
+  if command -v junie >/dev/null 2>&1; then
+    printf '[junie] Already installed: '
+    junie --version || printf 'version unavailable\n'
+    return 0
+  fi
+  if ! command -v curl >/dev/null 2>&1; then
+    printf '[junie] ERROR: curl is required.\n' >&2
+    return 1
+  fi
+  printf '[junie] Installing with the official JetBrains installer...\n'
+  if ! curl -fsSL https://junie.jetbrains.com/install.sh | bash; then
+    return 1
+  fi
+  if ! command -v junie >/dev/null 2>&1; then
+    printf '[junie] ERROR: junie is not on PATH after installation.\n' >&2
+    return 1
+  fi
+  junie --version
+}
+
 failures=0
 run_installer() {
   local name="$1"
@@ -40,6 +62,7 @@ run_installer 'OpenAI Codex CLI' "${DOTFILES_DIR}/scripts/install-codex.sh"
 run_installer 'Google Antigravity CLI' "${DOTFILES_DIR}/scripts/install-antigravity.sh"
 run_installer 'OpenCode' "${DOTFILES_DIR}/scripts/install-opencode.sh"
 run_installer 'Cursor CLI' "${DOTFILES_DIR}/scripts/install-cursor.sh"
+run_installer 'JetBrains Junie CLI' install_junie
 install_config
 
 printf '\nCodespaces environment setup complete.\n\n'
@@ -47,6 +70,7 @@ printf 'Codex:       %s\n' "$(command -v codex >/dev/null 2>&1 && printf install
 printf 'Antigravity: %s\n' "$(command -v agy >/dev/null 2>&1 && printf installed || printf missing)"
 printf 'OpenCode:    %s\n' "$(command -v opencode >/dev/null 2>&1 && printf installed || printf missing)"
 printf 'Cursor:      %s\n' "$(command -v agent >/dev/null 2>&1 && printf installed || printf missing)"
+printf 'Junie:       %s\n' "$(command -v junie >/dev/null 2>&1 && printf installed || printf missing)"
 printf '.bashrc:     %s\n' "$(grep -qxF -- '# >>> dotfiles managed block >>>' "${HOME}/.bashrc" 2>/dev/null && printf managed || printf missing)"
 printf '.gitconfig:  %s\n' "$(grep -qxF -- '# >>> dotfiles managed block >>>' "${HOME}/.gitconfig" 2>/dev/null && printf managed || printf missing)"
 printf 'gh auth:     %s\n' "$(command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1 && printf ok || printf unverified)"
